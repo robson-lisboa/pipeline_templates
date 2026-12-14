@@ -1,0 +1,23 @@
+name: Demo Deploy
+
+on:
+  workflow_call:
+    inputs:
+      variavel-demo:
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run a one-line script
+        run: echo "Hello, world! ${{ inputs.variavel-demo }}"
+
+      - name: Run a multi-line script
+        run: |
+          echo "Add other actions to the build,"
+          echo "Run tests and deploy your project."
